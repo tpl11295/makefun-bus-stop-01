@@ -13,19 +13,21 @@ no seeded detail (no mirror, schedule, warm engine, or pulled cord).
 import os
 import sys
 
+# The excuse is built from named parts so the mechanism stays visible:
+# the wave back is the cause, the politeness is the delay, and the punch
+# clause must stay last — the joke lands on the final words (criterion 3),
+# so do not reorder the parts or move the punch earlier.
+WAVE_BACK = "I saw you waving, so I waved back"
+POLITENESS = "by the time we had finished being polite"
+PUNCH = "your stop was three streets behind us"
+
 GATE_MIN_CHARS = 1
 GATE_MAX_CHARS = 280
 
 
 def compose():
     """Build the bus's one-sentence excuse from its parts."""
-    # The wave-back must come first (it is the cause), and the punch clause
-    # must stay last: the joke lands on the final words (criterion 3), so
-    # do not reorder the clauses or move the punch earlier.
-    return (
-        "I saw you waving, so I waved back, and by the time we had "
-        "finished being polite, your stop was three streets behind us."
-    )
+    return f"{WAVE_BACK}, and {POLITENESS}, {PUNCH}."
 
 
 def validate_line(line):
@@ -40,6 +42,8 @@ def validate_line(line):
         raise ValueError("entry must be exactly one sentence")
     if "waved back" not in line:
         raise ValueError("the excuse must carry the bus's wave back")
+    if "your stop" not in line:
+        raise ValueError("the excuse must name the stop it drove past")
     return line
 
 
